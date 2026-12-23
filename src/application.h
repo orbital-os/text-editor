@@ -73,7 +73,7 @@ public:
     void open(const std::vector<std::string> &arguments, const std::string &workingDirectory);
     void openText(const std::string &text);
     void newWindowFromBus();
-    // Registers org.dot.TextEditor; false when another process has it.
+    // Registers org.orbital.TextEditor; false when another process has it.
     bool registerService();
 
     orbital::base::Signal<> windowCountChanged;

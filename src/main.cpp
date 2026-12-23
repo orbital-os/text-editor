@@ -99,8 +99,8 @@ int main(int argc, char **argv)
     if (!application.registerService()) {
 #endif
         // A running editor takes the files and this process ends.
-        dbus::Proxy existing(dbus::Connection::session(), "org.dot.TextEditor", "/TextEditor",
-                             "org.dot.TextEditor");
+        dbus::Proxy existing(dbus::Connection::session(), "org.orbital.TextEditor", "/TextEditor",
+                             "org.orbital.TextEditor");
         existing.setTimeout(std::chrono::seconds(5));
         if (newWindow)
             existing.call("NewWindow");

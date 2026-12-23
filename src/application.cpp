@@ -24,7 +24,7 @@ namespace fs = std::filesystem;
 namespace strings = orbital::base::strings;
 namespace dbus = orbital::base::dbus;
 
-static constexpr const char *serviceName = "org.dot.TextEditor";
+static constexpr const char *serviceName = "org.orbital.TextEditor";
 static constexpr const char *servicePath = "/TextEditor";
 
 // Shown as it is, so a maximized window stays maximized.
