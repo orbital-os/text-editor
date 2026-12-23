@@ -14,7 +14,7 @@
 
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 RoundButton::RoundButton(double size)
     : m_size(size)

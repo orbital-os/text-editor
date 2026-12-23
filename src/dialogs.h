@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogWindow;
 class Window;
 }
@@ -22,12 +22,12 @@ class EditorPage;
 class SaveChangesDialog
 {
 public:
-    explicit SaveChangesDialog(dot::ui::Window *parent);
+    explicit SaveChangesDialog(orbital::ui::Window *parent);
     ~SaveChangesDialog();
 
     void ask(const std::vector<EditorPage *> &pages, std::function<void()> then);
     bool isOpen() const { return m_window != nullptr; }
-    dot::ui::Window *window() const { return m_window.get(); }
+    orbital::ui::Window *window() const { return m_window.get(); }
     // The question in the language of the moment, its answers so far kept.
     void retranslate();
 
@@ -44,8 +44,8 @@ private:
     // Expired once the page is closed, which another window may do meanwhile.
     std::weak_ptr<bool> lifetimeOf(const EditorPage *page) const;
 
-    dot::ui::Window *m_parent;
-    std::unique_ptr<dot::ui::Window> m_window;
+    orbital::ui::Window *m_parent;
+    std::unique_ptr<orbital::ui::Window> m_window;
     std::vector<EditorPage *> m_pages;
     std::vector<std::weak_ptr<bool>> m_lifetimes;
     std::vector<EditorPage *> m_checked;
@@ -57,18 +57,18 @@ private:
 class PreferencesDialog
 {
 public:
-    PreferencesDialog(dot::ui::Window *parent, EditorApplication &application);
+    PreferencesDialog(orbital::ui::Window *parent, EditorApplication &application);
     ~PreferencesDialog();
 
     void show();
-    dot::ui::Window *window() const;
+    orbital::ui::Window *window() const;
 
 private:
     class Content;
 
-    dot::ui::Window *m_parent;
+    orbital::ui::Window *m_parent;
     EditorApplication &m_application;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
 };
 
 #endif

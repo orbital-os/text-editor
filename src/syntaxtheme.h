@@ -12,20 +12,20 @@
 // variant that follow the system appearance.
 struct SyntaxTheme
 {
-    dot::ui::Color background;
-    dot::ui::Color text;
-    dot::ui::Color gutterText;
-    dot::ui::Color currentLine;
-    dot::ui::Color selection;
-    dot::ui::Color match;
-    dot::ui::Color currentMatch;
-    dot::ui::Color bracket;
-    dot::ui::Color whitespace;
-    dot::ui::Color styles[int(SyntaxStyle::Count)];
+    orbital::ui::Color background;
+    orbital::ui::Color text;
+    orbital::ui::Color gutterText;
+    orbital::ui::Color currentLine;
+    orbital::ui::Color selection;
+    orbital::ui::Color match;
+    orbital::ui::Color currentMatch;
+    orbital::ui::Color bracket;
+    orbital::ui::Color whitespace;
+    orbital::ui::Color styles[int(SyntaxStyle::Count)];
 
-    static SyntaxTheme theme(bool dark, dot::ui::Color accent);
+    static SyntaxTheme theme(bool dark, orbital::ui::Color accent);
     // The background the theme gives the text area, which the window takes.
-    static dot::ui::Color windowBackground(bool dark);
+    static orbital::ui::Color windowBackground(bool dark);
 };
 
 #endif

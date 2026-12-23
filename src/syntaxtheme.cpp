@@ -3,7 +3,7 @@
 
 #include "syntaxtheme.h"
 
-using dot::ui::Color;
+using orbital::ui::Color;
 
 struct Palette
 {

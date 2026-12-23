@@ -19,10 +19,10 @@
 #include <algorithm>
 #include <filesystem>
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 namespace fs = std::filesystem;
-namespace strings = dot::base::strings;
-namespace dbus = dot::base::dbus;
+namespace strings = orbital::base::strings;
+namespace dbus = orbital::base::dbus;
 
 static constexpr const char *serviceName = "org.dot.TextEditor";
 static constexpr const char *servicePath = "/TextEditor";
@@ -51,16 +51,16 @@ EditorApplication::~EditorApplication()
     m_windows.clear();
 }
 
-static const std::vector<dot::ui::FontFamily> &families()
+static const std::vector<orbital::ui::FontFamily> &families()
 {
-    static const std::vector<dot::ui::FontFamily> list = dot::ui::fontFamilies();
+    static const std::vector<orbital::ui::FontFamily> list = orbital::ui::fontFamilies();
     return list;
 }
 
 std::vector<std::string> EditorApplication::monospaceFamilies() const
 {
     std::vector<std::string> result;
-    for (const dot::ui::FontFamily &family : families()) {
+    for (const orbital::ui::FontFamily &family : families()) {
         if (family.fixedPitch && !strings::startsWith(family.name, "."))
             result.push_back(family.name);
     }
@@ -120,7 +120,7 @@ void EditorApplication::releaseWindow(EditorWindow *window)
     // Destroyed after the event it closed in, which may be one of its own.
     std::shared_ptr<EditorWindow> doomed(std::move(*it));
     m_windows.erase(it);
-    dot::base::EventLoop::current()->post([doomed] {});
+    orbital::base::EventLoop::current()->post([doomed] {});
     windowCountChanged();
 }
 
@@ -202,8 +202,8 @@ void EditorApplication::open(const std::vector<std::string> &arguments, const st
                 continue;
             }
         }
-        const std::optional<std::string> local = dot::base::url::isLocalFile(argument)
-                ? dot::base::url::toLocalFile(argument)
+        const std::optional<std::string> local = orbital::base::url::isLocalFile(argument)
+                ? orbital::base::url::toLocalFile(argument)
                 : std::nullopt;
         pending.push_back(local ? *local : (directory / argument).lexically_normal().string());
         any = true;
@@ -252,7 +252,7 @@ void EditorApplication::quit()
 {
     m_quitting = true;
     // Later: this is called from handlers of the windows quitting closes.
-    dot::base::EventLoop::current()->post([] { dot::ui::Application::instance()->quit(); });
+    orbital::base::EventLoop::current()->post([] { orbital::ui::Application::instance()->quit(); });
 }
 
 void EditorApplication::showInFileManager(const std::string &path) const
@@ -261,10 +261,10 @@ void EditorApplication::showInFileManager(const std::string &path) const
     if (!bus)
         return;
     dbus::Proxy proxy(bus, "org.freedesktop.FileManager1", "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1");
-    proxy.send("ShowItems", std::vector<std::string>{dot::base::url::fromLocalFile(path)}, std::string());
+    proxy.send("ShowItems", std::vector<std::string>{orbital::base::url::fromLocalFile(path)}, std::string());
 }
 
 void EditorApplication::copyText(const std::string &text) const
 {
-    dot::ui::Clipboard::setText(text);
+    orbital::ui::Clipboard::setText(text);
 }

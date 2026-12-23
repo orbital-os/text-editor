@@ -21,7 +21,7 @@ public:
     void add(const std::string &path);
     void clear();
 
-    dot::base::Signal<> filesChanged;
+    orbital::base::Signal<> filesChanged;
 
 private:
     void write();

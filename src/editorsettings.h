@@ -39,7 +39,7 @@ public:
     // Writes the values and tells every window.
     void commit();
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     std::string m_path;

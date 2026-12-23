@@ -16,8 +16,8 @@
 #include <unordered_set>
 #include <utility>
 
-using dot::i18n::tr;
-namespace strings = dot::base::strings;
+using orbital::i18n::tr;
+namespace strings = orbital::base::strings;
 
 struct WordHash
 {
@@ -442,7 +442,7 @@ const std::vector<const Language *> &Syntax::languages()
         std::vector<const Language *> result;
         for (const Language &language : allLanguages())
             result.push_back(&language);
-        const dot::base::Locale &locale = dot::base::Locale::system();
+        const orbital::base::Locale &locale = orbital::base::Locale::system();
         std::stable_sort(result.begin(), result.end(), [&locale](const Language *a, const Language *b) {
             return locale.compare(a->name, b->name) < 0;
         });
@@ -526,10 +526,10 @@ std::string Syntax::detect(const std::string &fileName, std::string_view firstLi
         return "diff";
 
     if (!base.empty()) {
-        const std::string mime = dot::base::mime::typeForFileName(base);
+        const std::string mime = orbital::base::mime::typeForFileName(base);
         for (const Language &language : allLanguages()) {
             for (const std::string &type : language.mimeTypes) {
-                if (dot::base::mime::inherits(mime, type))
+                if (orbital::base::mime::inherits(mime, type))
                     return language.id;
             }
         }

@@ -17,7 +17,7 @@
 #define TEXT_EDITOR_VERSION "1.0"
 #endif
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
 static void printHelp(const char *program)
 {
@@ -78,13 +78,13 @@ int main(int argc, char **argv)
     if (readInput)
         standardInput = std::string(std::istreambuf_iterator<char>(std::cin), std::istreambuf_iterator<char>());
 
-    dot::ui::Application app(argc, argv);
+    orbital::ui::Application app(argc, argv);
 #ifdef TEXT_EDITOR_LIVE_TEST
     app.setApplicationId("dot-text-editor-live");
 #else
     app.setApplicationId("dot-text-editor");
 #endif
-    dot::i18n::setDomain("dot-text-editor");
+    orbital::i18n::setDomain("dot-text-editor");
 
     std::error_code error;
     const std::string workingDirectory = std::filesystem::current_path(error).string();

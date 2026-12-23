@@ -13,7 +13,7 @@
 #include <string_view>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Painter;
 }
 
@@ -22,10 +22,10 @@ class Painter;
 class CodeFont
 {
 public:
-    CodeFont(const dot::ui::FontSpec &font, double scale, bool hintedLayout);
+    CodeFont(const orbital::ui::FontSpec &font, double scale, bool hintedLayout);
     ~CodeFont();
 
-    const dot::ui::FontSpec &font() const { return m_font; }
+    const orbital::ui::FontSpec &font() const { return m_font; }
     double scale() const { return m_scale; }
     bool hintedLayout() const { return m_hintedLayout; }
 
@@ -35,10 +35,10 @@ public:
     double horizontalAdvance(std::string_view text) const;
 
 private:
-    dot::ui::FontSpec m_font;
+    orbital::ui::FontSpec m_font;
     double m_scale;
     bool m_hintedLayout;
-    std::unique_ptr<dot::ui::FontMetrics> m_metrics;
+    std::unique_ptr<orbital::ui::FontMetrics> m_metrics;
     double m_height = 0;
     double m_ascent = 0;
 };
@@ -53,7 +53,7 @@ public:
     {
         int start = 0;
         int length = 0;
-        dot::ui::Color color;
+        orbital::ui::Color color;
         bool bold = false;
         bool italic = false;
         bool underline = false;
@@ -103,15 +103,15 @@ public:
 
     // Every line at its position from the origin, the text in the default
     // colour where no format colours it.
-    void draw(dot::ui::Painter &painter, dot::ui::PointF origin, dot::ui::Color color) const;
+    void draw(orbital::ui::Painter &painter, orbital::ui::PointF origin, orbital::ui::Color color) const;
 
 private:
     std::shared_ptr<CodeFont> m_font;
     // Drawing caches glyphs in it.
-    mutable dot::ui::TextLayout m_layout;
+    mutable orbital::ui::TextLayout m_layout;
     std::vector<Line> m_lines;
     double m_maximumWidth = 0;
-    mutable dot::ui::Color m_drawColor;
+    mutable orbital::ui::Color m_drawColor;
     mutable bool m_hasDrawColor = false;
 };
 

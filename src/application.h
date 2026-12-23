@@ -16,7 +16,7 @@
 #include <utility>
 #include <vector>
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Object;
 }
 
@@ -76,7 +76,7 @@ public:
     // Registers org.dot.TextEditor; false when another process has it.
     bool registerService();
 
-    dot::base::Signal<> windowCountChanged;
+    orbital::base::Signal<> windowCountChanged;
 
 private:
     EditorWindow *targetWindow(EditorWindow *preferred = nullptr);
@@ -88,7 +88,7 @@ private:
     std::vector<EditorWindow *> m_order;
     EditorWindow *m_lastActive = nullptr;
     bool m_quitting = false;
-    std::unique_ptr<dot::base::dbus::Object> m_service;
+    std::unique_ptr<orbital::base::dbus::Object> m_service;
 };
 
 #endif

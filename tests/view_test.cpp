@@ -17,7 +17,7 @@
 #include <cstdio>
 #include <filesystem>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace
 {
@@ -48,11 +48,11 @@ struct Fixture
 static std::string writeFile(const std::string &name, std::string_view data)
 {
     const std::string path = TestSupport::directory() + "/" + name;
-    dot::base::file::writeAtomically(path, data);
+    orbital::base::file::writeAtomically(path, data);
     return path;
 }
 
-static double ms(const dot::base::ElapsedTimer &timer)
+static double ms(const orbital::base::ElapsedTimer &timer)
 {
     return std::chrono::duration<double, std::milli>(timer.elapsed()).count();
 }
@@ -110,7 +110,7 @@ TEST(ViewTest, LargeFilePerformance)
     const std::string path = writeFile("large.c", data);
 
     Fixture f;
-    dot::base::ElapsedTimer timer;
+    orbital::base::ElapsedTimer timer;
     timer.start();
     f.document.load(path);
     ASSERT_TRUE(f.document.waitForLoaded(60000));
@@ -173,7 +173,7 @@ TEST(ViewTest, LongLinePerformance)
     Fixture f;
     f.document.load(path);
     ASSERT_TRUE(f.document.waitForLoaded(60000));
-    dot::base::ElapsedTimer timer;
+    orbital::base::ElapsedTimer timer;
     timer.start();
     f.window.grab();
     const double firstMs = ms(timer);

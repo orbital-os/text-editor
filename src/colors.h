@@ -10,12 +10,12 @@
 // The text editor's own colours, after the toolkit's; colors.cpp gives them
 // for each theme. The code's colours are the syntax theme's.
 enum class EditorColor : uint16_t {
-    FloatingCardShadow = uint16_t(dot::ui::ColorId::ApplicationFirst),
+    FloatingCardShadow = uint16_t(orbital::ui::ColorId::ApplicationFirst),
     FloatingCardBorder,
     WindowBackground,
 };
 
-void addEditorColors(dot::ui::ColorMixer &mixer, const dot::ui::Theme &theme);
+void addEditorColors(orbital::ui::ColorMixer &mixer, const orbital::ui::Theme &theme);
 
 // Added before main by every program that names one of the colours.
-[[maybe_unused]] inline const bool editorColorsAdded = (dot::ui::ColorProvider::addMixer(addEditorColors), true);
+[[maybe_unused]] inline const bool editorColorsAdded = (orbital::ui::ColorProvider::addMixer(addEditorColors), true);

@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-using dot::base::Settings;
+using orbital::base::Settings;
 
 EditorSettings::EditorSettings(std::string path)
     : m_path(std::move(path))
@@ -32,7 +32,7 @@ EditorSettings::EditorSettings(std::string path)
 
 std::string EditorSettings::defaultPath()
 {
-    return dot::base::paths::dotConfig("text-editor");
+    return orbital::base::paths::dotConfig("text-editor");
 }
 
 void EditorSettings::commit()

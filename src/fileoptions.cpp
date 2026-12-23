@@ -7,7 +7,7 @@
 
 #include <map>
 
-namespace strings = dot::base::strings;
+namespace strings = orbital::base::strings;
 
 std::optional<Indentation> FileOptions::detectIndentation(const std::vector<std::string> &lines)
 {

@@ -23,13 +23,13 @@
 
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace std::chrono_literals;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
-using dot::i18n::trNoop;
-namespace strings = dot::base::strings;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
+using orbital::i18n::trNoop;
+namespace strings = orbital::base::strings;
 
 static const char *const lineEndingShortNames[] = {"LF", "CRLF", "CR"};
 

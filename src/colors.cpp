@@ -6,7 +6,7 @@
 
 #include "ui/theme.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 void addEditorColors(ColorMixer &mixer, const Theme &theme)
 {

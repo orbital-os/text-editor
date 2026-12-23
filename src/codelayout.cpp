@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 CodeFont::CodeFont(const FontSpec &font, double scale, bool hintedLayout)
     : m_font(font)

@@ -18,10 +18,10 @@
 
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace std::chrono_literals;
-using dot::i18n::format;
-using dot::i18n::tr;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 // From the editor's edges, as the other margins of the window.
 static constexpr double cardInset = 12;
@@ -354,7 +354,7 @@ void EditorPage::onLoaded()
     m_pendingLine.reset();
     m_document->setCursor({line, 0});
     m_document->revealCursor();
-    dot::base::EventLoop::current()->post([this, alive = std::weak_ptr<bool>(m_alive)] {
+    orbital::base::EventLoop::current()->post([this, alive = std::weak_ptr<bool>(m_alive)] {
         if (!alive.expired())
             m_editor->ensureCursorVisible(true);
     });

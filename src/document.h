@@ -230,32 +230,32 @@ public:
 
     static void setRecentFilesHook(std::function<void(const std::string &)> hook);
 
-    dot::base::Signal<> titleChanged;
-    dot::base::Signal<> filePathChanged;
-    dot::base::Signal<> modifiedChanged;
-    dot::base::Signal<> loadingChanged;
-    dot::base::Signal<> loadProgressChanged;
-    dot::base::Signal<> lockedChanged;
-    dot::base::Signal<> writableChanged;
-    dot::base::Signal<> encodingChanged;
-    dot::base::Signal<> lineEndingChanged;
-    dot::base::Signal<> languageChanged;
-    dot::base::Signal<> largeChanged;
-    dot::base::Signal<> indentationChanged;
-    dot::base::Signal<> undoChanged;
-    dot::base::Signal<> cursorChanged;
-    dot::base::Signal<> noticeChanged;
-    dot::base::Signal<> searchChanged;
-    dot::base::Signal<> matchesChanged;
+    orbital::base::Signal<> titleChanged;
+    orbital::base::Signal<> filePathChanged;
+    orbital::base::Signal<> modifiedChanged;
+    orbital::base::Signal<> loadingChanged;
+    orbital::base::Signal<> loadProgressChanged;
+    orbital::base::Signal<> lockedChanged;
+    orbital::base::Signal<> writableChanged;
+    orbital::base::Signal<> encodingChanged;
+    orbital::base::Signal<> lineEndingChanged;
+    orbital::base::Signal<> languageChanged;
+    orbital::base::Signal<> largeChanged;
+    orbital::base::Signal<> indentationChanged;
+    orbital::base::Signal<> undoChanged;
+    orbital::base::Signal<> cursorChanged;
+    orbital::base::Signal<> noticeChanged;
+    orbital::base::Signal<> searchChanged;
+    orbital::base::Signal<> matchesChanged;
     // Lines [line, line + removed) became [line, line + added).
-    dot::base::Signal<int, int, int> linesChanged;
-    dot::base::Signal<> contentsChanged;
+    orbital::base::Signal<int, int, int> linesChanged;
+    orbital::base::Signal<> contentsChanged;
     // The entering highlight state of lines [first, last] changed.
-    dot::base::Signal<int, int> syntaxChanged;
+    orbital::base::Signal<int, int> syntaxChanged;
     // A view should scroll the cursor into view.
-    dot::base::Signal<> revealCursor;
-    dot::base::Signal<> loaded;
-    dot::base::Signal<> saved;
+    orbital::base::Signal<> revealCursor;
+    orbital::base::Signal<> loaded;
+    orbital::base::Signal<> saved;
 
 private:
     void applyStep(const EditStep &step, bool reverse);
@@ -312,24 +312,24 @@ private:
     int m_matchCount = 0;
     int m_matchIndex = 0;
     bool m_wrapped = false;
-    dot::base::Timer m_matchTimer;
+    orbital::base::Timer m_matchTimer;
 
     SyntaxStates m_states;
     int m_highlightTarget = 0;
-    dot::base::Timer m_highlightTimer;
+    orbital::base::Timer m_highlightTimer;
 
-    dot::base::FileWatch m_watch;
+    orbital::base::FileWatch m_watch;
     std::string m_watchedFile;
     // What the buffer started from: the file as loaded, saved or kept over.
     DiskStamp m_diskStamp;
     // A newer file the ChangedOnDisk notice was raised for.
     DiskStamp m_changedStamp;
-    dot::base::Timer m_diskCheckTimer;
+    orbital::base::Timer m_diskCheckTimer;
 
-    dot::base::Job m_loadJob;
+    orbital::base::Job m_loadJob;
     std::shared_ptr<std::atomic<int>> m_loadProgressShared;
     std::shared_ptr<std::atomic<bool>> m_loadCancel;
-    dot::base::Timer m_progressTimer;
+    orbital::base::Timer m_progressTimer;
     // A reload keeps the cursor and scroll position.
     bool m_reloading = false;
     TextPosition m_reloadCursor;
