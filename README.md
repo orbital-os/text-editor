@@ -7,7 +7,7 @@ replace a code editor.
 
 ## Dependencies
 
-dot-toolkit, ICU and PCRE2; GoogleTest for the tests.
+orbital-toolkit, ICU and PCRE2; GoogleTest for the tests.
 
 ```shell
 sudo apt install cmake libicu-dev libpcre2-dev libgtest-dev

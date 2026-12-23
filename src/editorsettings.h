@@ -9,7 +9,7 @@
 #include <string>
 
 // The editor's preferences, one instance for the process and every window,
-// kept under [Editor] in ~/.config/dot/text-editor.conf.
+// kept under [Editor] in ~/.config/orbital/text-editor.conf.
 class EditorSettings
 {
 public:

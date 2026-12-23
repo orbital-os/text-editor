@@ -52,7 +52,7 @@ int main(int argc, char **argv)
             return 0;
         }
         if (argument == "-v" || argument == "--version") {
-            std::printf("dot-text-editor %s\n", TEXT_EDITOR_VERSION);
+            std::printf("orbital-text-editor %s\n", TEXT_EDITOR_VERSION);
             return 0;
         }
         if (argument == "--new-window") {
@@ -80,11 +80,11 @@ int main(int argc, char **argv)
 
     orbital::ui::Application app(argc, argv);
 #ifdef TEXT_EDITOR_LIVE_TEST
-    app.setApplicationId("dot-text-editor-live");
+    app.setApplicationId("orbital-text-editor-live");
 #else
-    app.setApplicationId("dot-text-editor");
+    app.setApplicationId("orbital-text-editor");
 #endif
-    orbital::i18n::setDomain("dot-text-editor");
+    orbital::i18n::setDomain("orbital-text-editor");
 
     std::error_code error;
     const std::string workingDirectory = std::filesystem::current_path(error).string();

@@ -39,7 +39,7 @@ using orbital::i18n::tr;
 namespace strings = orbital::base::strings;
 
 static constexpr double headerHeight = 40;
-static constexpr const char *tabMimeType = "application/x-dot-text-editor-tab";
+static constexpr const char *tabMimeType = "application/x-orbital-text-editor-tab";
 
 // The header above the tabs' pages, the current one shown.
 class EditorWindow::Content : public View

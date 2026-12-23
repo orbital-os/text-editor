@@ -144,7 +144,7 @@ int main(int argc, char **argv)
         s_only.insert(argv[i]);
 
     orbital::ui::Application app(argc, argv, orbital::ui::Application::Platform::Headless);
-    app.setApplicationId("dot-text-editor");
+    app.setApplicationId("orbital-text-editor");
     Theme::setCurrent(dark ? Theme::dark() : Theme::light());
     orbital::base::file::TemporaryDirectory scratch(fs::temp_directory_path().string(), "text-editor-capture");
     const std::string root = scratch.path();

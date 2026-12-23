@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-text-editor\n"
+"Project-Id-Version: orbital-text-editor\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-18 15:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -170,7 +170,7 @@ msgstr ""
 msgid "Select All"
 msgstr ""
 
-#: src/editorwindow.cpp dot-text-editor.desktop
+#: src/editorwindow.cpp orbital-text-editor.desktop
 msgid "Text Editor"
 msgstr ""
 
@@ -206,7 +206,7 @@ msgstr ""
 msgid "New Tab"
 msgstr ""
 
-#: src/editorwindow.cpp dot-text-editor.desktop
+#: src/editorwindow.cpp orbital-text-editor.desktop
 msgid "New Window"
 msgstr ""
 
@@ -687,10 +687,10 @@ msgstr ""
 msgid "Thai (Windows-874)"
 msgstr ""
 
-#: dot-text-editor.desktop
+#: orbital-text-editor.desktop
 msgid "Edit plain text files"
 msgstr ""
 
-#: dot-text-editor.desktop
+#: orbital-text-editor.desktop
 msgid "Text;Editor;Plain;Notes;Code;"
 msgstr ""

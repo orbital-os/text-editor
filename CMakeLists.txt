@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(dot-text-editor VERSION 1.0 LANGUAGES CXX)
+project(orbital-text-editor VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -54,8 +54,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE editor-ui)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-dot_add_translations(dot-text-editor SOURCES src DESKTOP_FILES dot-text-editor.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-text-editor.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+dot_add_translations(orbital-text-editor SOURCES src DESKTOP_FILES orbital-text-editor.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-text-editor.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)

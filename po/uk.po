@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-text-editor\n"
+"Project-Id-Version: orbital-text-editor\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-18 15:15+0800\n"
 "PO-Revision-Date: 2026-11-29 12:00+0800\n"
@@ -170,7 +170,7 @@ msgstr "Видалити"
 msgid "Select All"
 msgstr "Вибрати все"
 
-#: src/editorwindow.cpp dot-text-editor.desktop
+#: src/editorwindow.cpp orbital-text-editor.desktop
 msgid "Text Editor"
 msgstr "Текстовий редактор"
 
@@ -206,7 +206,7 @@ msgstr "Файл"
 msgid "New Tab"
 msgstr "Нова вкладка"
 
-#: src/editorwindow.cpp dot-text-editor.desktop
+#: src/editorwindow.cpp orbital-text-editor.desktop
 msgid "New Window"
 msgstr "Нове вікно"
 
@@ -690,10 +690,10 @@ msgstr "В’єтнамська (Windows-1258)"
 msgid "Thai (Windows-874)"
 msgstr "Тайська (Windows-874)"
 
-#: dot-text-editor.desktop
+#: orbital-text-editor.desktop
 msgid "Edit plain text files"
 msgstr "Редагування файлів звичайного тексту"
 
-#: dot-text-editor.desktop
+#: orbital-text-editor.desktop
 msgid "Text;Editor;Plain;Notes;Code;"
 msgstr "Текст;Редактор;Звичайний;Нотатки;Код;Text;Editor;"
